@@ -1,21 +1,43 @@
 {
-    "name": "be",
-    "version": "1.0.0",
-    "main": "index.js",
-    "scripts": {
-      "dev": "tsc -b && node dist/index.js"
-    },
-    "keywords": [],
-    "author": "yashs",
-    "license": "ISC",
-    "description": "",
-    "dependencies": {
-      "@anthropic-ai/sdk": "^0.68.0",
-      "@types/cors": "^2.8.19",
-      "@types/express": "^5.0.5",
-      "cors": "^2.8.5",
-      "dotenv": "^17.2.3",
-      "express": "^5.1.0",
-      "typescript": "^5.9.3"
-    }
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "nodemon src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "migrate:b2": "ts-node src/scripts/migrateToB2.ts",
+    "test": "npm run build && node --test tests/*.test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.73.0",
+    "@aws-sdk/client-s3": "^3.1068.0",
+    "@clerk/clerk-sdk-node": "^4.13.23",
+    "@google/generative-ai": "^0.24.1",
+    "@octokit/rest": "^22.0.1",
+    "@upstash/redis": "^1.38.0",
+    "compression": "^1.8.1",
+    "cors": "^2.8.6",
+    "dotenv": "^17.2.4",
+    "express": "^5.2.1",
+    "lru-cache": "^11.3.5",
+    "nodemailer": "^9.0.1",
+    "openai": "^6.18.0",
+    "pg": "^8.20.0"
+  },
+  "devDependencies": {
+    "@types/compression": "^1.8.1",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.2.1",
+    "@types/nodemailer": "^8.0.1",
+    "@types/pg": "^8.20.0",
+    "nodemon": "^3.1.11",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
   }
+}
